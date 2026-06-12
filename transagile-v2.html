@@ -1,0 +1,708 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Transagile — Integrated Logistics, Warehousing & EXIM | India</title>
+<meta name="description" content="Transagile Supply Chain Solutions: express surface linehaul, 3PL warehousing, rail, air, import-export and reverse logistics across India — trusted by Berger Paints, Jockey, Aditya Birla Group and 40+ brands." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,600;12..96,700;12..96,800&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<style>
+/* ============================================================
+   TRANSAGILE v2 — "The freight desk"
+   Light, premium, utility-first. Inspired by the patterns of
+   DHL / Maersk / Delhivery: act-now widgets, trust, scale.
+   Palette: warm paper, navy ink, container orange.
+   Type: Bricolage Grotesque display · Inter body · Plex Mono data
+   ============================================================ */
+:root{
+  --paper:#F7F6F1; --white:#FFFFFF;
+  --ink:#0F1C2E; --ink-2:#21466B; --ink-soft:#46586E; --muted:#7C8AA0;
+  --orange:#E84E1B; --orange-d:#C53E0F; --orange-t:#FCEDE6;
+  --sky:#EDF2F7; --line:#E5E2D9; --line-2:#D8D4C8;
+  --navy:#0F1E33; --navy-2:#16294A;
+  --ok:#1B7F4D;
+  --maxw:1240px; --gut:clamp(20px,4.5vw,56px);
+  --disp:"Bricolage Grotesque",system-ui,sans-serif;
+  --body:"Inter",system-ui,sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,monospace;
+  --r:16px; --r-s:10px;
+  --ease:cubic-bezier(.22,.61,.36,1);
+  --shadow:0 1px 2px rgba(15,28,46,.05),0 8px 28px -8px rgba(15,28,46,.12);
+  --shadow-lg:0 2px 4px rgba(15,28,46,.06),0 24px 56px -16px rgba(15,28,46,.22);
+}
+*,*::before,*::after{box-sizing:border-box}*{margin:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{font-family:var(--body);background:var(--paper);color:var(--ink);line-height:1.6;font-size:16px;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img,svg{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button{font:inherit;cursor:pointer;border:0;background:none}
+:focus-visible{outline:2.5px solid var(--orange);outline-offset:3px;border-radius:3px}
+h1,h2,h3{font-family:var(--disp);font-weight:700;line-height:1.05;letter-spacing:-.022em}
+h1{font-size:clamp(2.5rem,6.4vw,4.7rem)}
+h2{font-size:clamp(1.9rem,4vw,3rem)}
+h3{font-size:clamp(1.15rem,1.8vw,1.4rem)}
+p{color:var(--ink-soft)}
+.wrap{max-width:var(--maxw);margin-inline:auto;padding-inline:var(--gut)}
+.sec{padding-block:clamp(60px,8.5vw,110px)}
+.sec--tight{padding-block:clamp(44px,6vw,80px)}
+.kick{font-family:var(--mono);font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;color:var(--orange);display:inline-flex;align-items:center;gap:.6em;font-weight:500}
+.kick::before{content:"";width:22px;height:2px;background:var(--orange)}
+.lead{font-size:clamp(1.05rem,1.5vw,1.25rem);color:var(--ink-soft);max-width:58ch}
+.shead{max-width:66ch;margin-bottom:clamp(34px,4.5vw,54px)}
+.shead h2{margin-top:16px}
+.shead p{margin-top:14px;font-size:1.06rem}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;gap:9px;padding:14px 24px;border-radius:999px;font-weight:600;font-size:.95rem;transition:transform .15s var(--ease),background .2s,box-shadow .2s,border-color .2s}
+.btn:active{transform:translateY(1px)}
+.btn svg{width:16px;height:16px}
+.btn-o{background:var(--orange);color:#fff;box-shadow:0 6px 18px -6px rgba(232,78,27,.5)}
+.btn-o:hover{background:var(--orange-d)}
+.btn-ink{background:var(--ink);color:#fff}
+.btn-ink:hover{background:var(--navy-2)}
+.btn-ghost{border:1.5px solid var(--line-2);color:var(--ink);background:var(--white)}
+.btn-ghost:hover{border-color:var(--ink)}
+
+/* ============ TOPBAR + NAV ============ */
+.topbar{background:var(--navy);color:#C8D4E4;font-size:.78rem;font-family:var(--mono)}
+.topbar .wrap{display:flex;justify-content:space-between;gap:16px;padding-block:8px;align-items:center}
+.topbar a{color:#fff}
+.topbar .iso{color:#9FB3CC;letter-spacing:.08em}
+@media(max-width:720px){.topbar .iso{display:none}}
+.nav{position:sticky;top:0;z-index:100;background:rgba(247,246,241,.88);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:20px;padding-block:14px}
+.brand{display:flex;align-items:center;gap:11px}
+.brand__mk{width:36px;height:36px;flex-shrink:0}
+.brand__nm{font-family:var(--disp);font-weight:800;font-size:1.3rem;letter-spacing:-.02em}
+.brand__nm b{color:var(--orange)}
+.nav__links{display:flex;gap:26px;align-items:center}
+.nav__links a{font-size:.92rem;font-weight:500;color:var(--ink-soft);padding-block:6px;position:relative;transition:color .2s}
+.nav__links a:hover{color:var(--ink)}
+.nav__acts{display:flex;gap:10px;align-items:center}
+.nav__acts .btn{padding:10px 18px;font-size:.86rem}
+.nav__tg{display:none;padding:6px;color:var(--ink)}
+.nav__tg svg{width:26px;height:26px}
+@media(max-width:1020px){
+  .nav__links,.nav__acts{display:none}
+  .nav__tg{display:inline-flex}
+  .nav[data-open="true"] .wrap{flex-wrap:wrap}
+  .nav[data-open="true"] .nav__links{display:flex;flex-direction:column;align-items:stretch;order:3;flex-basis:100%;border-top:1px solid var(--line);margin-top:12px;padding-top:8px;gap:0}
+  .nav[data-open="true"] .nav__links a{padding:13px 0;font-size:1.05rem}
+  .nav[data-open="true"] .nav__acts{display:flex;order:4;flex-basis:100%;padding:14px 0 6px}
+}
+
+/* ============ HERO ============ */
+.hero{position:relative;padding-block:clamp(48px,7vw,96px) clamp(44px,6vw,84px);overflow:hidden}
+.hero__bg{position:absolute;inset:0;pointer-events:none;opacity:.55}
+.hero__bg svg{position:absolute;right:-6%;top:-8%;width:62%;min-width:520px}
+.hero__grid{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(34px,5vw,70px);align-items:center;position:relative}
+@media(max-width:980px){.hero__grid{grid-template-columns:1fr}}
+.hero h1 .o{color:var(--orange)}
+.hero__lead{margin-top:24px}
+.hero__pts{margin-top:26px;display:flex;flex-wrap:wrap;gap:10px 22px}
+.hero__pt{display:flex;align-items:center;gap:8px;font-size:.9rem;font-weight:600;color:var(--ink-2)}
+.hero__pt svg{width:17px;height:17px;stroke:var(--ok)}
+
+/* utility widget — the signature */
+.widget{background:var(--white);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow-lg);overflow:hidden}
+.widget__tabs{display:flex;border-bottom:1px solid var(--line)}
+.widget__tab{flex:1;padding:16px 12px;font-weight:600;font-size:.92rem;color:var(--muted);display:flex;align-items:center;justify-content:center;gap:8px;border-bottom:3px solid transparent;transition:color .2s,border-color .2s;background:var(--sky)}
+.widget__tab svg{width:17px;height:17px}
+.widget__tab[aria-selected="true"]{color:var(--ink);background:var(--white);border-bottom-color:var(--orange)}
+.widget__panel{padding:clamp(20px,2.6vw,28px)}
+.widget__panel[hidden]{display:none}
+.fld{display:grid;gap:7px;margin-bottom:14px}
+.fld label{font-size:.74rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.fld input,.fld select{background:var(--paper);border:1.5px solid var(--line);border-radius:var(--r-s);padding:13px 15px;font:inherit;font-size:.95rem;color:var(--ink);transition:border-color .2s;width:100%}
+.fld input:focus,.fld select:focus{outline:none;border-color:var(--orange);background:var(--white)}
+.frow{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:480px){.frow{grid-template-columns:1fr}}
+.widget .btn{width:100%;justify-content:center;margin-top:4px}
+.samples{font-size:.78rem;color:var(--muted);margin-top:12px}
+.samples button{color:var(--ink-2);font-weight:600;text-decoration:underline;text-underline-offset:3px;padding:0}
+.samples button:hover{color:var(--orange)}
+
+/* tracking result */
+.tres{margin-top:18px;display:none}
+.tres.show{display:block;animation:fin .45s var(--ease)}
+@keyframes fin{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.tres__hd{display:flex;flex-wrap:wrap;gap:8px 16px;justify-content:space-between;align-items:center;padding:13px 16px;background:var(--sky);border-radius:var(--r-s) var(--r-s) 0 0;border:1px solid var(--line);font-family:var(--mono);font-size:.76rem}
+.tres__lr{color:var(--ink);font-weight:500}
+.tres__badge{font-size:.64rem;letter-spacing:.12em;text-transform:uppercase;padding:4px 10px;border-radius:999px;background:var(--orange-t);color:var(--orange-d);font-weight:500}
+.tres__badge.done{background:#E3F2E9;color:var(--ok)}
+.tline{border:1px solid var(--line);border-top:0;border-radius:0 0 var(--r-s) var(--r-s);padding:20px 18px;background:var(--white)}
+.tstep{display:grid;grid-template-columns:22px 1fr;gap:13px;position:relative;padding-bottom:20px}
+.tstep:last-child{padding-bottom:0}
+.tstep::before{content:"";position:absolute;left:10px;top:22px;bottom:0;width:2px;background:var(--line)}
+.tstep:last-child::before{display:none}
+.tstep__dot{width:22px;height:22px;border-radius:50%;display:grid;place-items:center;background:var(--white);border:2px solid var(--line-2);z-index:1}
+.tstep__dot svg{width:10px;height:10px;stroke:#fff;stroke-width:3.2;fill:none;opacity:0}
+.tstep.done .tstep__dot{background:var(--ok);border-color:var(--ok)}
+.tstep.done .tstep__dot svg{opacity:1}
+.tstep.done::before{background:var(--ok)}
+.tstep.act .tstep__dot{border-color:var(--orange);background:var(--orange-t)}
+.tstep.act .tstep__dot::after{content:"";width:8px;height:8px;border-radius:50%;background:var(--orange);animation:pp 1.8s infinite}
+@keyframes pp{0%{box-shadow:0 0 0 0 rgba(232,78,27,.45)}70%{box-shadow:0 0 0 7px transparent}100%{box-shadow:0 0 0 0 transparent}}
+.tstep__n{font-weight:700;font-size:.92rem;font-family:var(--disp)}
+.tstep.act .tstep__n{color:var(--orange-d)}
+.tstep.pend .tstep__n{color:var(--muted)}
+.tstep__m{font-family:var(--mono);font-size:.7rem;color:var(--muted);margin-top:2px}
+.terr{margin-top:12px;font-size:.85rem;color:var(--orange-d);display:none}
+
+/* quote result */
+.qres{margin-top:18px;display:none}
+.qres.show{display:block;animation:fin .45s var(--ease)}
+.qres__card{border:1.5px solid var(--ink);border-radius:var(--r-s);padding:18px;background:var(--white);position:relative}
+.qres__amt{font-family:var(--disp);font-weight:800;font-size:1.9rem;letter-spacing:-.02em}
+.qres__amt small{font-size:.95rem;font-weight:600;color:var(--muted)}
+.qres__meta{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:8px;font-size:.82rem;color:var(--ink-soft)}
+.qres__meta b{color:var(--ink)}
+.qres__note{font-size:.74rem;color:var(--muted);margin-top:12px}
+
+/* ============ CLIENT STRIP ============ */
+.clients{border-block:1px solid var(--line);background:var(--white);padding-block:26px;overflow:hidden}
+.clients__in{max-width:var(--maxw);margin-inline:auto;padding-inline:var(--gut);display:flex;align-items:center;gap:28px}
+.clients__lbl{font-family:var(--mono);font-size:.68rem;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);flex-shrink:0}
+.marq{overflow:hidden;flex:1;mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+.marq__tr{display:flex;gap:54px;width:max-content;animation:marq 26s linear infinite}
+.marq:hover .marq__tr{animation-play-state:paused}
+@keyframes marq{to{transform:translateX(-50%)}}
+.lg{font-family:var(--disp);font-weight:800;font-size:1.12rem;letter-spacing:.01em;color:#9AA6B5;white-space:nowrap;display:flex;align-items:center;gap:10px}
+.lg:hover{color:var(--ink)}
+.lg span{font-weight:500;font-size:.8rem;letter-spacing:.14em}
+
+/* ============ STATS BAND ============ */
+.stats{background:var(--navy);color:#fff}
+.stats .wrap{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;padding-block:clamp(40px,5vw,64px)}
+@media(max-width:880px){.stats .wrap{grid-template-columns:repeat(2,1fr);gap:34px 20px}}
+.stat__n{font-family:var(--disp);font-weight:800;font-size:clamp(2.1rem,4vw,3.2rem);line-height:1;letter-spacing:-.02em}
+.stat__n em{color:var(--orange);font-style:normal}
+.stat__l{margin-top:10px;font-size:.85rem;color:#9FB3CC}
+
+/* ============ SERVICES ============ */
+.svcs{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+@media(max-width:980px){.svcs{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:620px){.svcs{grid-template-columns:1fr}}
+.svc{background:var(--white);border:1px solid var(--line);border-radius:var(--r);padding:26px;position:relative;overflow:hidden;transition:box-shadow .25s var(--ease),transform .25s var(--ease);display:flex;flex-direction:column}
+.svc:hover{box-shadow:var(--shadow-lg);transform:translateY(-4px)}
+.svc__top{display:flex;justify-content:space-between;align-items:flex-start}
+.svc__ic{width:46px;height:46px;border-radius:12px;display:grid;place-items:center;background:var(--orange-t)}
+.svc__ic svg{width:23px;height:23px;stroke:var(--orange-d);fill:none;stroke-width:1.7}
+.svc__no{font-family:var(--mono);font-size:.7rem;color:var(--muted);letter-spacing:.1em}
+.svc h3{margin-top:18px}
+.svc p{margin-top:9px;font-size:.93rem;flex:1}
+.svc__lk{margin-top:16px;font-weight:600;font-size:.86rem;color:var(--orange-d);display:inline-flex;gap:6px;align-items:center;transition:gap .2s}
+.svc:hover .svc__lk{gap:11px}
+.svc--hl{background:linear-gradient(150deg,var(--navy),var(--navy-2));border-color:var(--navy)}
+.svc--hl h3,.svc--hl .svc__no{color:#fff}
+.svc--hl p{color:#B9C7DA}
+.svc--hl .svc__ic{background:rgba(232,78,27,.18)}
+.svc--hl .svc__ic svg{stroke:var(--orange)}
+.svc--hl .svc__lk{color:var(--orange)}
+
+/* ============ WAREHOUSE / EXIM SPLITS ============ */
+.split{display:grid;grid-template-columns:1fr 1fr;gap:clamp(32px,5vw,72px);align-items:center}
+@media(max-width:880px){.split{grid-template-columns:1fr}}
+.viz{border-radius:var(--r);position:relative;overflow:hidden;border:1px solid var(--line);min-height:340px;background:var(--white);box-shadow:var(--shadow)}
+.viz svg{width:100%;height:100%;position:absolute;inset:0}
+.feat{display:grid;gap:0;margin-top:26px;border-top:1px solid var(--line)}
+.feat__i{display:grid;grid-template-columns:auto 1fr;gap:16px;padding:18px 0;border-bottom:1px solid var(--line)}
+.feat__ic{width:38px;height:38px;border-radius:10px;background:var(--sky);display:grid;place-items:center}
+.feat__ic svg{width:19px;height:19px;stroke:var(--ink-2);fill:none;stroke-width:1.8}
+.feat__i h3{font-size:1.02rem}
+.feat__i p{font-size:.9rem;margin-top:3px}
+
+/* ============ USP BAND ============ */
+.usps{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+@media(max-width:880px){.usps{grid-template-columns:1fr}}
+.usp{background:var(--white);border:1px solid var(--line);border-radius:var(--r);padding:28px;text-align:left}
+.usp__ic{width:50px;height:50px;border-radius:50%;background:var(--ink);display:grid;place-items:center;margin-bottom:18px}
+.usp__ic svg{width:24px;height:24px;stroke:#fff;fill:none;stroke-width:1.7}
+.usp p{font-size:.92rem;margin-top:8px}
+
+/* ============ INDUSTRIES ============ */
+.inds{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+@media(max-width:980px){.inds{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:520px){.inds{grid-template-columns:1fr}}
+.ind{border-radius:var(--r);padding:22px;min-height:150px;display:flex;flex-direction:column;justify-content:flex-end;position:relative;overflow:hidden;color:#fff;background:var(--navy);transition:transform .25s var(--ease)}
+.ind:hover{transform:translateY(-4px)}
+.ind::before{content:"";position:absolute;inset:0;background:linear-gradient(160deg,var(--g1),var(--g2));opacity:.92}
+.ind::after{content:"";position:absolute;right:-26px;top:-26px;width:110px;height:110px;border-radius:50%;border:22px solid rgba(255,255,255,.09)}
+.ind h3{position:relative;font-size:1.02rem;line-height:1.25}
+.ind span{position:relative;font-family:var(--mono);font-size:.64rem;letter-spacing:.14em;text-transform:uppercase;opacity:.75;margin-bottom:8px}
+
+/* ============ TESTIMONIAL ============ */
+.testi{background:var(--white);border:1px solid var(--line);border-radius:var(--r);padding:clamp(28px,4.5vw,52px);display:grid;grid-template-columns:auto 1fr;gap:clamp(20px,3.5vw,44px);align-items:start;box-shadow:var(--shadow)}
+@media(max-width:720px){.testi{grid-template-columns:1fr}}
+.testi__q{font-family:var(--disp);font-weight:800;font-size:4.4rem;line-height:.6;color:var(--orange);margin-top:14px}
+.testi blockquote{font-family:var(--disp);font-weight:500;font-size:clamp(1.15rem,2.1vw,1.55rem);line-height:1.4;letter-spacing:-.01em;color:var(--ink)}
+.testi figcaption{margin-top:18px;font-size:.9rem;color:var(--muted)}
+.testi figcaption b{color:var(--ink);font-weight:700}
+
+/* ============ CTA / FORM ============ */
+.cta{background:linear-gradient(135deg,var(--orange-d),var(--orange));border-radius:calc(var(--r) + 6px);padding:clamp(30px,5vw,58px);color:#fff;display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(26px,4vw,56px);align-items:center;position:relative;overflow:hidden}
+@media(max-width:880px){.cta{grid-template-columns:1fr}}
+.cta::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(115deg,transparent,transparent 46px,rgba(255,255,255,.05) 46px,rgba(255,255,255,.05) 48px)}
+.cta h2{color:#fff;position:relative}
+.cta p{color:#FFD9C8;position:relative;margin-top:12px;font-size:1.02rem}
+.cta__form{position:relative;background:#fff;border-radius:var(--r);padding:clamp(20px,2.5vw,26px);box-shadow:var(--shadow-lg)}
+.cta__form .btn{width:100%;justify-content:center}
+.fstat{font-size:.85rem;margin-top:10px;color:var(--ok);font-weight:600}
+
+/* ============ FOOTER ============ */
+.foot{background:var(--navy);color:#AEBDD2;padding-block:clamp(48px,6vw,72px) 0;margin-top:clamp(60px,8vw,110px)}
+.foot__top{display:grid;grid-template-columns:1.5fr 1fr 1fr 1.2fr;gap:36px;padding-bottom:clamp(36px,5vw,54px)}
+@media(max-width:880px){.foot__top{grid-template-columns:1fr 1fr}}
+@media(max-width:520px){.foot__top{grid-template-columns:1fr}}
+.foot .brand__nm{color:#fff}
+.foot__brand p{margin-top:14px;font-size:.9rem;color:#8FA2BC;max-width:32ch}
+.foot h4{font-family:var(--mono);font-size:.68rem;letter-spacing:.16em;text-transform:uppercase;color:#6E84A3;margin-bottom:14px;font-weight:500}
+.foot a,.foot p{display:block;font-size:.9rem;padding:4px 0;color:#AEBDD2}
+.foot a:hover{color:var(--orange)}
+.foot__bot{border-top:1px solid #21344F;padding-block:20px;display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;font-family:var(--mono);font-size:.72rem;color:#6E84A3}
+
+/* reveal */
+.rv{opacity:0;transform:translateY(16px);transition:opacity .65s var(--ease),transform .65s var(--ease)}
+.rv.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<!-- ============ TOPBAR ============ -->
+<div class="topbar">
+  <div class="wrap">
+    <span class="iso">ISO 9001:2015 CERTIFIED · GST REGISTERED</span>
+    <span><a href="tel:01294899708">0129 4899 708</a> &nbsp;·&nbsp; <a href="mailto:info@transagile.in">info@transagile.in</a></span>
+  </div>
+</div>
+
+<!-- ============ NAV ============ -->
+<header class="nav" data-open="false">
+  <div class="wrap">
+    <a class="brand" href="#top">
+      <svg class="brand__mk" viewBox="0 0 40 40" fill="none">
+        <rect x="2" y="2" width="36" height="36" rx="9" fill="#0F1C2E"/>
+        <path d="M9 26 L17 14 L23 21 L31 10" stroke="#E84E1B" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+        <circle cx="31" cy="10" r="3" fill="#fff"/>
+      </svg>
+      <span class="brand__nm">Trans<b>agile</b></span>
+    </a>
+    <nav class="nav__links">
+      <a href="#services">Services</a>
+      <a href="#warehousing">Warehousing</a>
+      <a href="#exim">Import–Export</a>
+      <a href="#industries">Industries</a>
+      <a href="#clients">Clients</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <div class="nav__acts">
+      <a class="btn btn-ghost" href="#top" data-tab-link="track">Track</a>
+      <a class="btn btn-o" href="#contact">Get a quote</a>
+    </div>
+    <button class="nav__tg" aria-label="Menu" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M3 12h18M3 18h18" stroke-linecap="round"/></svg></button>
+  </div>
+</header>
+
+<main id="top">
+<!-- ============ HERO ============ -->
+<section class="hero">
+  <div class="hero__bg" aria-hidden="true">
+    <svg viewBox="0 0 700 500" fill="none">
+      <path d="M40 420 C 200 320, 280 360, 380 260 S 600 140, 670 60" stroke="#D8D4C8" stroke-width="2" stroke-dasharray="2 9"/>
+      <path d="M10 470 C 220 400, 330 420, 450 320 S 640 220, 695 150" stroke="#E5E2D9" stroke-width="2"/>
+      <circle cx="380" cy="260" r="5" fill="#E84E1B"/>
+      <circle cx="670" cy="60" r="5" fill="#0F1C2E"/>
+      <circle cx="40" cy="420" r="5" fill="#0F1C2E"/>
+    </svg>
+  </div>
+  <div class="wrap hero__grid">
+    <div>
+      <span class="kick">Integrated logistics · Pan-India + EXIM</span>
+      <h1 style="margin-top:20px">Freight that arrives <span class="o">on the dot.</span></h1>
+      <p class="lead hero__lead">Transagile moves India's cargo through express linehaul, smart warehousing and cross-border trade — every shipment watched live by our 24×7 control tower.</p>
+      <div class="hero__pts">
+        <span class="hero__pt"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.4"><path d="M5 13l4 4 10-11" stroke-linecap="round" stroke-linejoin="round"/></svg>Dedicated linehaul fleet</span>
+        <span class="hero__pt"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.4"><path d="M5 13l4 4 10-11" stroke-linecap="round" stroke-linejoin="round"/></svg>GPS-tracked, end to end</span>
+        <span class="hero__pt"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.4"><path d="M5 13l4 4 10-11" stroke-linecap="round" stroke-linejoin="round"/></svg>Trusted by 40+ brands</span>
+      </div>
+    </div>
+
+    <!-- signature: utility widget -->
+    <div class="widget" id="widget">
+      <div class="widget__tabs" role="tablist">
+        <button class="widget__tab" id="tabTrack" role="tab" aria-selected="true" data-tab="track">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3" stroke-linecap="round"/></svg>
+          Track shipment
+        </button>
+        <button class="widget__tab" id="tabQuote" role="tab" aria-selected="false" data-tab="quote">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 2v20M17 6H9.5a3 3 0 000 6h5a3 3 0 010 6H6" stroke-linecap="round"/></svg>
+          Instant estimate
+        </button>
+      </div>
+
+      <!-- TRACK -->
+      <div class="widget__panel" id="panTrack" role="tabpanel">
+        <form id="trkForm">
+          <div class="fld">
+            <label for="trkIn">LR / Docket number</label>
+            <input id="trkIn" placeholder="e.g. TA-2026-018452" autocomplete="off" spellcheck="false" />
+          </div>
+          <button class="btn btn-o" type="submit">Track now
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14M13 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+        </form>
+        <p class="samples">Demo — try: <button data-lr="TA-2026-018452">TA-2026-018452</button> · <button data-lr="TA-2026-017990">TA-2026-017990</button></p>
+        <p class="terr" id="trkErr" role="alert"></p>
+        <div class="tres" id="trkRes" aria-live="polite"></div>
+      </div>
+
+      <!-- QUOTE -->
+      <div class="widget__panel" id="panQuote" role="tabpanel" hidden>
+        <form id="qForm">
+          <div class="frow">
+            <div class="fld"><label for="qFrom">From</label><input id="qFrom" placeholder="Origin city" /></div>
+            <div class="fld"><label for="qTo">To</label><input id="qTo" placeholder="Destination city" /></div>
+          </div>
+          <div class="frow">
+            <div class="fld"><label for="qMode">Mode</label>
+              <select id="qMode">
+                <option value="surface">Surface — Express linehaul</option>
+                <option value="rail">Rail</option>
+                <option value="air">Air</option>
+                <option value="intl">International (EXIM)</option>
+              </select>
+            </div>
+            <div class="fld"><label for="qWt">Weight (kg)</label><input id="qWt" type="number" min="1" placeholder="e.g. 1200" /></div>
+          </div>
+          <button class="btn btn-ink" type="submit">Get instant estimate</button>
+        </form>
+        <div class="qres" id="qRes" aria-live="polite"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CLIENT STRIP ============ -->
+<div class="clients" id="clients">
+  <div class="clients__in">
+    <span class="clients__lbl">Trusted by</span>
+    <div class="marq" aria-label="Client brands">
+      <div class="marq__tr">
+        <span class="lg">BERGER PAINTS</span><span class="lg">JOCKEY</span><span class="lg">ADITYA BIRLA GROUP</span><span class="lg"><span>+ 40 MORE BRANDS</span></span>
+        <span class="lg">BERGER PAINTS</span><span class="lg">JOCKEY</span><span class="lg">ADITYA BIRLA GROUP</span><span class="lg"><span>+ 40 MORE BRANDS</span></span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ============ STATS ============ -->
+<section class="stats">
+  <div class="wrap">
+    <div class="rv"><div class="stat__n" data-cnt="40" data-sfx="+">0</div><div class="stat__l">Enterprise brands served</div></div>
+    <div class="rv"><div class="stat__n" data-cnt="24" data-sfx="×7">0</div><div class="stat__l">Live control tower monitoring</div></div>
+    <div class="rv"><div class="stat__n" data-cnt="6">0</div><div class="stat__l">Integrated service modes</div></div>
+    <div class="rv"><div class="stat__n" data-cnt="96.4" data-sfx="%">0</div><div class="stat__l">On-time performance*</div></div>
+  </div>
+</section>
+<!-- ============ SERVICES ============ -->
+<section class="sec" id="services">
+  <div class="wrap">
+    <div class="shead rv">
+      <span class="kick">What we do</span>
+      <h2>Six services. One accountable partner.</h2>
+      <p>From a single carton to a full supply chain — every mode runs on the same technology spine and answers to the same control tower.</p>
+    </div>
+    <div class="svcs">
+      <article class="svc svc--hl rv">
+        <div class="svc__top"><div class="svc__ic"><svg viewBox="0 0 24 24"><path d="M2 16V7h11v9M13 9h4l3 3v4h-7M2 16h11M5 19a1.5 1.5 0 100-3 1.5 1.5 0 000 3zm12 0a1.5 1.5 0 100-3 1.5 1.5 0 000 3z" stroke-linecap="round" stroke-linejoin="round"/></svg></div><span class="svc__no">01</span></div>
+        <h3>Express Surface Linehaul</h3>
+        <p>Our flagship. Dedicated trucks on fixed corridors with scheduled departures — unmatched speed and reliability across India.</p>
+        <a class="svc__lk" href="#contact">Book a lane →</a>
+      </article>
+      <article class="svc rv">
+        <div class="svc__top"><div class="svc__ic"><svg viewBox="0 0 24 24"><path d="M3 21V9l9-6 9 6v12M3 21h18M8 21v-6h8v6M8 12h.01M16 12h.01" stroke-linecap="round" stroke-linejoin="round"/></svg></div><span class="svc__no">02</span></div>
+        <h3>3PL &amp; Warehousing</h3>
+        <p>Storage, inventory and fulfilment from network-positioned facilities — fully integrated with transport.</p>
+        <a class="svc__lk" href="#warehousing">Explore warehousing →</a>
+      </article>
+      <article class="svc rv">
+        <div class="svc__top"><div class="svc__ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.5 3.8 5.7 3.8 9S14.5 18.5 12 21C9.5 18.5 8.2 15.3 8.2 12S9.5 5.5 12 3z" stroke-linecap="round" stroke-linejoin="round"/></svg></div><span class="svc__no">03</span></div>
+        <h3>Import – Export (EXIM)</h3>
+        <p>Cross-border freight forwarding with customs and documentation handled end to end.</p>
+        <a class="svc__lk" href="#exim">Go global →</a>
+      </article>
+      <article class="svc rv">
+        <div class="svc__top"><div class="svc__ic"><svg viewBox="0 0 24 24"><rect x="6" y="3" width="12" height="13" rx="2"/><path d="M6 10h12M9 19l-2 2m8-2 2 2M9.5 13h.01m4.99 0h.01" stroke-linecap="round" stroke-linejoin="round"/></svg></div><span class="svc__no">04</span></div>
+        <h3>Rail Logistics</h3>
+        <p>High-volume trunk movement at rail economics, with our fleet covering first and last mile.</p>
+        <a class="svc__lk" href="#contact">Plan a movement →</a>
+      </article>
+      <article class="svc rv">
+        <div class="svc__top"><div class="svc__ic"><svg viewBox="0 0 24 24"><path d="M21 16v-2l-8-5V3.5a1.5 1.5 0 00-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5L21 16z" stroke-linecap="round" stroke-linejoin="round"/></svg></div><span class="svc__no">05</span></div>
+        <h3>Air Freight</h3>
+        <p>Time-critical consignments, domestic and international, when the deadline can't move.</p>
+        <a class="svc__lk" href="#contact">Ship urgent →</a>
+      </article>
+      <article class="svc rv">
+        <div class="svc__top"><div class="svc__ic"><svg viewBox="0 0 24 24"><path d="M3 12a9 9 0 019-9 9 9 0 016.7 3M21 5v4h-4M21 12a9 9 0 01-9 9 9 9 0 01-6.7-3M3 19v-4h4" stroke-linecap="round" stroke-linejoin="round"/></svg></div><span class="svc__no">06</span></div>
+        <h3>Reverse Logistics</h3>
+        <p>Returns, recalls and repositioning run with outbound discipline — the loop, closed cleanly.</p>
+        <a class="svc__lk" href="#contact">Manage returns →</a>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ WAREHOUSING ============ -->
+<section class="sec sec--tight" id="warehousing" style="background:var(--white);border-block:1px solid var(--line)">
+  <div class="wrap split">
+    <div class="rv">
+      <span class="kick">3PL &amp; Warehousing</span>
+      <h2 style="margin-top:16px">Your stock, positioned to win.</h2>
+      <p class="lead" style="margin-top:16px">Strategically located facilities run on our own technology — so inventory, orders and transport read from one source of truth.</p>
+      <div class="feat">
+        <div class="feat__i"><div class="feat__ic"><svg viewBox="0 0 24 24"><path d="M3 9l9-6 9 6M5 21V10m14 11V10M9 21v-7h6v7M3 21h18" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div><h3>Multi-client facilities</h3><p>Shared and dedicated space that scales with seasons, launches and growth.</p></div></div>
+        <div class="feat__i"><div class="feat__ic"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h10" stroke-linecap="round"/></svg></div><div><h3>Inventory you can trust</h3><p>Barcode-driven inwarding, putaway, cycle counts and FEFO/FIFO discipline.</p></div></div>
+        <div class="feat__i"><div class="feat__ic"><svg viewBox="0 0 24 24"><path d="M21 8l-9-5-9 5v8l9 5 9-5V8zM3 8l9 5 9-5M12 13v8" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div><h3>Fulfilment &amp; VAS</h3><p>Pick-pack, kitting, labelling, QC and store-ready dispatch — under one roof.</p></div></div>
+      </div>
+    </div>
+    <div class="viz rv" aria-hidden="true">
+      <svg viewBox="0 0 520 380" fill="none" preserveAspectRatio="xMidYMid slice">
+        <rect width="520" height="380" fill="#EDF2F7"/>
+        <rect x="60" y="120" width="400" height="200" rx="6" fill="#fff" stroke="#D8D4C8" stroke-width="2"/>
+        <path d="M40 120 L260 40 L480 120" stroke="#0F1C2E" stroke-width="6" stroke-linejoin="round" fill="none"/>
+        <rect x="100" y="180" width="70" height="46" rx="3" fill="#E84E1B" opacity=".9"/>
+        <rect x="100" y="232" width="70" height="46" rx="3" fill="#21466B"/>
+        <rect x="178" y="232" width="70" height="46" rx="3" fill="#E84E1B" opacity=".65"/>
+        <rect x="178" y="180" width="70" height="46" rx="3" fill="#21466B" opacity=".5"/>
+        <rect x="256" y="232" width="70" height="46" rx="3" fill="#21466B" opacity=".75"/>
+        <rect x="334" y="206" width="92" height="72" rx="4" fill="#fff" stroke="#0F1C2E" stroke-width="3"/>
+        <path d="M348 242h64M348 226h64M348 258h40" stroke="#D8D4C8" stroke-width="4" stroke-linecap="round"/>
+        <rect x="60" y="286" width="400" height="34" fill="#0F1C2E"/>
+        <circle cx="120" cy="303" r="6" fill="#E84E1B"/><circle cx="150" cy="303" r="6" fill="#E84E1B" opacity=".55"/><circle cx="180" cy="303" r="6" fill="#E84E1B" opacity=".3"/>
+        <text x="350" y="308" font-family="IBM Plex Mono" font-size="13" fill="#9FB3CC" letter-spacing="2">WMS · LIVE</text>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<!-- ============ EXIM ============ -->
+<section class="sec sec--tight" id="exim">
+  <div class="wrap split">
+    <div class="viz rv" aria-hidden="true" style="order:0">
+      <svg viewBox="0 0 520 380" fill="none" preserveAspectRatio="xMidYMid slice">
+        <rect width="520" height="380" fill="#0F1E33"/>
+        <circle cx="260" cy="190" r="130" stroke="#21466B" stroke-width="1.5"/>
+        <circle cx="260" cy="190" r="90" stroke="#21466B" stroke-width="1.5" opacity=".6"/>
+        <ellipse cx="260" cy="190" rx="130" ry="46" stroke="#21466B" stroke-width="1.5"/>
+        <path d="M80 250 C 180 140, 340 140, 450 110" stroke="#E84E1B" stroke-width="2.5" stroke-dasharray="3 8" stroke-linecap="round"/>
+        <path d="M70 140 C 200 240, 360 250, 460 220" stroke="#5E7CA6" stroke-width="2" stroke-dasharray="3 8" stroke-linecap="round"/>
+        <circle cx="80" cy="250" r="6" fill="#E84E1B"/><circle cx="450" cy="110" r="6" fill="#fff"/>
+        <circle cx="70" cy="140" r="5" fill="#5E7CA6"/><circle cx="460" cy="220" r="5" fill="#fff"/>
+        <text x="40" y="330" font-family="IBM Plex Mono" font-size="13" fill="#5E7CA6" letter-spacing="2">IN ⇄ GLOBAL · AIR + OCEAN</text>
+      </svg>
+    </div>
+    <div class="rv">
+      <span class="kick">Import – Export</span>
+      <h2 style="margin-top:16px">Cross borders without the chaos.</h2>
+      <p class="lead" style="margin-top:16px">EXIM freight forwarding by air and ocean, with customs, compliance and documentation managed by people who do it daily.</p>
+      <div class="feat">
+        <div class="feat__i"><div class="feat__ic"><svg viewBox="0 0 24 24"><path d="M4 18h16M6 18l2-9h8l2 9M9 9V6a3 3 0 016 0v3" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div><h3>Customs &amp; clearance</h3><p>Documentation, duty assessment and clearance coordinated alongside the freight.</p></div></div>
+        <div class="feat__i"><div class="feat__ic"><svg viewBox="0 0 24 24"><path d="M3 18h18M5 18V8l7-4 7 4v10M12 4v14" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div><h3>Air + ocean, one window</h3><p>Mode-agnostic routing on your trade lanes — cost or speed, your call.</p></div></div>
+        <div class="feat__i"><div class="feat__ic"><svg viewBox="0 0 24 24"><path d="M12 8v5l3 2M21 12a9 9 0 11-18 0 9 9 0 0118 0z" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div><h3>Door-to-door visibility</h3><p>From overseas supplier to Indian distribution — one tracked, accountable journey.</p></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ USP BAND ============ -->
+<section class="sec sec--tight" style="background:var(--sky);border-block:1px solid var(--line)">
+  <div class="wrap">
+    <div class="shead rv">
+      <span class="kick">Why Transagile</span>
+      <h2>Built different, on purpose.</h2>
+    </div>
+    <div class="usps">
+      <div class="usp rv"><div class="usp__ic"><svg viewBox="0 0 24 24"><path d="M13 2L4 14h6l-1 8 9-12h-6l1-8z" stroke-linejoin="round"/></svg></div><h3>Express by design</h3><p>Dedicated linehaul movement across the country — speed isn't an add-on, it's the operating model.</p></div>
+      <div class="usp rv"><div class="usp__ic"><svg viewBox="0 0 24 24"><path d="M12 2a7 7 0 017 7c0 5-7 13-7 13S5 14 5 9a7 7 0 017-7z"/><circle cx="12" cy="9" r="2.5"/></svg></div><h3>GPS on everything</h3><p>Integrated, customised tech: trace any shipment or vehicle live, the moment you ask.</p></div>
+      <div class="usp rv"><div class="usp__ic"><svg viewBox="0 0 24 24"><path d="M12 6v6l4 2M21 12a9 9 0 11-18 0 9 9 0 0118 0z" stroke-linecap="round" stroke-linejoin="round"/></svg></div><h3>24×7 control tower</h3><p>A team that never logs off — watching every vehicle and acting before a delay becomes yours.</p></div>
+    </div>
+  </div>
+</section>
+<!-- ============ INDUSTRIES ============ -->
+<section class="sec" id="industries">
+  <div class="wrap">
+    <div class="shead rv">
+      <span class="kick">Industries we serve</span>
+      <h2>Your sector, handled like we live in it.</h2>
+      <p>Different cargo plays by different rules. We adapt handling, scheduling and documentation to each — on one consistent operating picture.</p>
+    </div>
+    <div class="inds">
+      <a class="ind rv" href="#contact" style="--g1:#B23A14;--g2:#E84E1B"><span>01</span><h3>Fashion, Lifestyle &amp; Organised Retail</h3></a>
+      <a class="ind rv" href="#contact" style="--g1:#10243E;--g2:#21466B"><span>02</span><h3>E-commerce</h3></a>
+      <a class="ind rv" href="#contact" style="--g1:#1B5E40;--g2:#2E8B5F"><span>03</span><h3>Food &amp; Grocery Retail</h3></a>
+      <a class="ind rv" href="#contact" style="--g1:#4A3A86;--g2:#6A57B8"><span>04</span><h3>White Goods, Appliances &amp; Furniture</h3></a>
+      <a class="ind rv" href="#contact" style="--g1:#0E5A66;--g2:#1B8A99"><span>05</span><h3>Electronics &amp; Electrical Components</h3></a>
+      <a class="ind rv" href="#contact" style="--g1:#7A1F3D;--g2:#B23457"><span>06</span><h3>Pharmaceutical &amp; Healthcare</h3></a>
+      <a class="ind rv" href="#contact" style="--g1:#3E454F;--g2:#5E6873"><span>07</span><h3>Automotive Components &amp; Spares</h3></a>
+      <a class="ind rv" href="#contact" style="--g1:#8A5A12;--g2:#C2861F"><span>08</span><h3>Paints, Chemicals &amp; Industrial</h3></a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ TESTIMONIAL ============ -->
+<section class="sec sec--tight">
+  <div class="wrap">
+    <figure class="testi rv">
+      <div class="testi__q">"</div>
+      <div>
+        <blockquote>Transagile took our primary distribution from a daily firefight to a dashboard we barely have to look at. Vehicles turn up, stock moves, PODs close — on the dot.</blockquote>
+        <figcaption><b>Head of Supply Chain</b> · Leading consumer brand, NCR</figcaption>
+      </div>
+    </figure>
+  </div>
+</section>
+
+<!-- ============ CTA / CALLBACK ============ -->
+<section class="sec sec--tight" id="contact">
+  <div class="wrap">
+    <div class="cta rv">
+      <div>
+        <span class="kick" style="color:#FFD9C8">Request a call back</span>
+        <h2>Talk to a logistics expert.</h2>
+        <p>Tell us what you move and where. Our team will map the right solution — linehaul, warehousing, EXIM or all three — and call you back within one business day.</p>
+        <p style="margin-top:22px;font-size:.92rem"><b style="color:#fff">Prefer direct?</b> &nbsp;<a href="tel:01294899708" style="color:#fff;text-decoration:underline;text-underline-offset:3px">0129 4899 708</a> &nbsp;·&nbsp; <a href="mailto:info@transagile.in" style="color:#fff;text-decoration:underline;text-underline-offset:3px">info@transagile.in</a></p>
+      </div>
+      <form class="cta__form" id="cbForm">
+        <div class="frow">
+          <div class="fld"><label for="cbN">Name</label><input id="cbN" required autocomplete="name" /></div>
+          <div class="fld"><label for="cbC">Company</label><input id="cbC" autocomplete="organization" /></div>
+        </div>
+        <div class="frow">
+          <div class="fld"><label for="cbP">Phone</label><input id="cbP" type="tel" required autocomplete="tel" /></div>
+          <div class="fld"><label for="cbS">Need</label>
+            <select id="cbS"><option>Surface linehaul</option><option>Warehousing / 3PL</option><option>Import–Export</option><option>Rail</option><option>Air</option><option>Reverse logistics</option><option>Full supply chain</option></select>
+          </div>
+        </div>
+        <button class="btn btn-o" type="submit" data-lbl="Request call back">Request call back</button>
+        <p class="fstat" id="cbStat" role="status" aria-live="polite"></p>
+      </form>
+    </div>
+  </div>
+</section>
+</main>
+
+<!-- ============ FOOTER ============ -->
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot__top">
+      <div class="foot__brand">
+        <a class="brand" href="#top">
+          <svg class="brand__mk" viewBox="0 0 40 40" fill="none"><rect x="2" y="2" width="36" height="36" rx="9" fill="#16294A"/><path d="M9 26 L17 14 L23 21 L31 10" stroke="#E84E1B" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><circle cx="31" cy="10" r="3" fill="#fff"/></svg>
+          <span class="brand__nm">Trans<b>agile</b></span>
+        </a>
+        <p>Technology-driven logistics: express linehaul, warehousing and EXIM — building the material movement pipeline of India.</p>
+      </div>
+      <div>
+        <h4>Services</h4>
+        <a href="#services">Surface linehaul</a><a href="#warehousing">3PL &amp; Warehousing</a><a href="#exim">Import–Export</a><a href="#services">Rail</a><a href="#services">Air</a><a href="#services">Reverse logistics</a>
+      </div>
+      <div>
+        <h4>Company</h4>
+        <a href="#industries">Industries</a><a href="#clients">Clients</a><a href="#contact">Contact</a><a href="https://www.transagile.in/tracking.php">Tracking portal</a><a href="http://transagile.in/login">Client login</a>
+      </div>
+      <div>
+        <h4>Head office</h4>
+        <p>607-608, SSR Corporate Park,<br>13/6 Mathura Road, NH-2,<br>Faridabad, Haryana 121003</p>
+        <a href="tel:01294899708">0129 4899 708</a>
+        <a href="mailto:info@transagile.in">info@transagile.in</a>
+      </div>
+    </div>
+    <div class="foot__bot">
+      <span>© <span id="yr">2026</span> Transagile Supply Chain Solutions Pvt. Ltd.</span>
+      <span>*Demo figures shown — replace with audited numbers before launch</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function(){
+"use strict";
+/* nav */
+var nav=document.querySelector(".nav"),tg=document.querySelector(".nav__tg");
+tg.addEventListener("click",function(){var o=nav.getAttribute("data-open")==="true";nav.setAttribute("data-open",String(!o));tg.setAttribute("aria-expanded",String(!o))});
+nav.querySelectorAll(".nav__links a").forEach(function(a){a.addEventListener("click",function(){nav.setAttribute("data-open","false")})});
+document.getElementById("yr").textContent=new Date().getFullYear();
+
+/* reveal */
+var red=matchMedia("(prefers-reduced-motion: reduce)").matches;
+var rvs=document.querySelectorAll(".rv");
+if(red||!("IntersectionObserver"in window)){rvs.forEach(function(e){e.classList.add("in")})}
+else{var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}})},{threshold:.12});
+rvs.forEach(function(e,i){e.style.transitionDelay=(i%4)*70+"ms";io.observe(e)})}
+
+/* counters */
+var cs=document.querySelectorAll("[data-cnt]"),ran=false;
+function run(){if(ran)return;ran=true;cs.forEach(function(el){
+var t=parseFloat(el.dataset.cnt),s=el.dataset.sfx||"",d=(el.dataset.cnt.split(".")[1]||"").length,t0=null;
+function k(ts){if(!t0)t0=ts;var p=Math.min((ts-t0)/1300,1),e=1-Math.pow(1-p,3);
+el.textContent=(t*e).toFixed(d);if(s)el.innerHTML=(t*e).toFixed(d)+"<em>"+s+"</em>";
+if(p<1)requestAnimationFrame(k)}requestAnimationFrame(k)})}
+if(cs.length){if(red){cs.forEach(function(el){el.innerHTML=el.dataset.cnt+"<em>"+(el.dataset.sfx||"")+"</em>"})}
+else{var co=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){run();co.disconnect()}})},{threshold:.4});co.observe(cs[0])}}
+
+/* tabs */
+function setTab(n){
+document.getElementById("tabTrack").setAttribute("aria-selected",String(n==="track"));
+document.getElementById("tabQuote").setAttribute("aria-selected",String(n==="quote"));
+document.getElementById("panTrack").hidden=n!=="track";
+document.getElementById("panQuote").hidden=n!=="quote"}
+document.querySelectorAll(".widget__tab").forEach(function(b){b.addEventListener("click",function(){setTab(b.dataset.tab)})});
+document.querySelectorAll("[data-tab-link]").forEach(function(a){a.addEventListener("click",function(){setTab(a.dataset.tabLink)})});
+
+/* tracking demo */
+var LR={
+"TA-2026-018452":{r:"Faridabad → Mumbai (Bhiwandi)",e:"ETA 14 Jun · 06:30",b:"In transit",done:false,s:[
+["Indent confirmed","10 Jun · 11:42","done"],["Vehicle placed","11 Jun · 08:15 · Faridabad hub","done"],
+["LR generated · loaded","11 Jun · 13:50 · 18.4 T","done"],["In transit","Last ping: Nagpur bypass · 12 Jun 09:05","act"],
+["Out for delivery","Pending","pend"],["Delivered · POD","Pending","pend"]]},
+"TA-2026-017990":{r:"Ludhiana → Bengaluru",e:"Delivered 09 Jun · 16:20",b:"Delivered",done:true,s:[
+["Indent confirmed","04 Jun · 10:05","done"],["Vehicle placed","05 Jun · 07:40","done"],
+["LR generated · loaded","05 Jun · 12:22 · 14.1 T","done"],["In transit","All checkpoints cleared","done"],
+["Out for delivery","09 Jun · 09:10 · Bengaluru","done"],["Delivered · POD","09 Jun · 16:20 · POD #P-88121","done"]]}};
+var tIn=document.getElementById("trkIn"),tRes=document.getElementById("trkRes"),tErr=document.getElementById("trkErr");
+function renderLR(id){tErr.style.display="none";var d=LR[id];
+if(!d){tRes.classList.remove("show");tErr.textContent="No shipment found for \u201C"+id+"\u201D — try a sample below.";tErr.style.display="block";return}
+var h='<div class="tres__hd"><span class="tres__lr">LR '+id+' · '+d.r+'</span><span class="tres__badge'+(d.done?' done':'')+'">'+d.b+'</span></div><div class="tline">';
+d.s.forEach(function(st){h+='<div class="tstep '+st[2]+'"><span class="tstep__dot"><svg viewBox="0 0 24 24"><path d="M5 13l4 4 10-11" stroke-linecap="round" stroke-linejoin="round"/></svg></span><div><div class="tstep__n">'+st[0]+'</div><div class="tstep__m">'+st[1]+'</div></div></div>'});
+h+='</div><p class="qres__note" style="margin-top:10px">'+d.e+' · Demo data — live version connects to our TMS.</p>';
+tRes.innerHTML=h;tRes.classList.add("show");
+tRes.querySelectorAll(".tstep").forEach(function(s,i){s.style.opacity="0";s.style.transform="translateY(6px)";
+s.style.transition="opacity .4s ease "+(i*95)+"ms, transform .4s ease "+(i*95)+"ms";
+requestAnimationFrame(function(){requestAnimationFrame(function(){s.style.opacity="1";s.style.transform="none"})})})}
+document.getElementById("trkForm").addEventListener("submit",function(e){e.preventDefault();var v=(tIn.value||"").trim().toUpperCase();if(v)renderLR(v)});
+document.querySelectorAll("[data-lr]").forEach(function(b){b.addEventListener("click",function(){tIn.value=b.dataset.lr;renderLR(b.dataset.lr)})});
+
+/* quote demo */
+var RATES={surface:[5,8,"2–4 days"],rail:[3.5,6,"4–6 days"],air:[18,28,"24–48 hrs"],intl:[null,null,"lane-dependent"]};
+document.getElementById("qForm").addEventListener("submit",function(e){e.preventDefault();
+var f=document.getElementById("qFrom").value||"Origin",t=document.getElementById("qTo").value||"Destination";
+var m=document.getElementById("qMode"),md=m.value,mt=m.options[m.selectedIndex].text;
+var w=parseFloat(document.getElementById("qWt").value)||0,R=RATES[md],q=document.getElementById("qRes"),h;
+if(md==="intl"||!w){h='<div class="qres__card"><div class="qres__amt">Custom quote <small>required</small></div><div class="qres__meta"><span><b>'+f+'</b> → <b>'+t+'</b></span><span>'+mt+'</span></div><p class="qres__note">International and special cargo are priced per lane. Request a call back and we\u2019ll quote within one business day.</p></div>'}
+else{var lo=Math.round(w*R[0]/10)*10,hi=Math.round(w*R[1]/10)*10;
+h='<div class="qres__card"><div class="qres__amt">\u20B9'+lo.toLocaleString("en-IN")+' \u2013 \u20B9'+hi.toLocaleString("en-IN")+' <small>est.</small></div><div class="qres__meta"><span><b>'+f+'</b> → <b>'+t+'</b></span><span>'+mt+'</span><span>'+w.toLocaleString("en-IN")+' kg</span><span>Transit: <b>'+R[2]+'</b></span></div><p class="qres__note">Indicative demo estimate. Final rate depends on lane, volume and cargo \u2014 confirmed on call back.</p></div>'}
+q.innerHTML=h;q.classList.add("show")});
+
+/* callback form */
+document.getElementById("cbForm").addEventListener("submit",function(e){e.preventDefault();
+var b=e.target.querySelector("[type=submit]"),s=document.getElementById("cbStat");
+b.disabled=true;b.textContent="Sending\u2026";
+setTimeout(function(){s.textContent="\u2713 Request received \u2014 our team will call you within one business day.";
+e.target.reset();b.disabled=false;b.textContent=b.dataset.lbl},700)});
+})();
+</script>
+</body>
+</html>
